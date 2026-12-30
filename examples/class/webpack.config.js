@@ -1,31 +1,28 @@
 /* eslint-disable */
-const webpack = require("webpack");
-const LodashModuleReplacementPlugin = require("lodash-webpack-plugin");
+const webpack = require('webpack')
+const LodashModuleReplacementPlugin = require('lodash-webpack-plugin')
 
 module.exports = {
-  mode: "development",
-  devtool: "source-map",
+  mode: 'development',
+  devtool: 'source-map',
   entry: {
-    app: __dirname + "/index.js",
+    app: __dirname + '/index.ts',
   },
   module: {
     rules: [
       {
         test: /\.js$/,
         exclude: /node_modules/,
-        loader: "babel-loader",
+        loader: 'babel-loader',
       },
     ],
   },
   output: {
-    path: __dirname + "/dist/",
-    filename: "[name].js",
-    publicPath: "http://localhost:8000/dist",
+    path: __dirname + '/dist/',
+    filename: '[name].js',
+    publicPath: 'http://localhost:8000/dist',
   },
-  plugins: [
-    new LodashModuleReplacementPlugin(),
-    new webpack.HotModuleReplacementPlugin(),
-  ],
+  plugins: [new LodashModuleReplacementPlugin(), new webpack.HotModuleReplacementPlugin()],
   devServer: {
     historyApiFallback: true,
     hot: true,
@@ -35,4 +32,4 @@ module.exports = {
       directory: __dirname,
     },
   },
-};
+}

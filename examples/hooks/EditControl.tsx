@@ -1,16 +1,16 @@
-import * as React from 'react';
-import * as L from 'leaflet';
-import { FeatureGroup } from 'react-leaflet';
-import { EditControl } from '../../src';
-import type { FeatureCollection } from 'geojson';
+import type { FeatureCollection } from 'geojson'
+import * as L from 'leaflet'
+import * as React from 'react'
+import { FeatureGroup } from 'react-leaflet'
+import EditControl from '../../src/EditControl'
 
 interface Props {
-  geojson: FeatureCollection;
-  setGeojson: (geojson: FeatureCollection) => void;
+  geojson: FeatureCollection
+  setGeojson: (geojson: FeatureCollection) => void
 }
 
 export default function EditControlFC({ geojson, setGeojson }: Props) {
-  const ref = React.useRef<L.FeatureGroup>(null);
+  const ref = React.useRef<L.FeatureGroup>(null)
 
   React.useEffect(() => {
     if (ref.current?.getLayers().length === 0 && geojson) {
@@ -23,22 +23,22 @@ export default function EditControlFC({ geojson, setGeojson }: Props) {
           if (layer?.feature?.properties.radius && ref.current) {
             new L.Circle(layer.feature.geometry.coordinates.slice().reverse(), {
               radius: layer.feature?.properties.radius,
-            }).addTo(ref.current);
+            }).addTo(ref.current)
           } else {
-            ref.current?.addLayer(layer);
+            ref.current?.addLayer(layer)
           }
         }
-      });
+      })
     }
-  }, [geojson]);
+  }, [geojson])
 
   function handleChange() {
-    const geo = ref.current?.toGeoJSON();
-    console.log(geo);
+    const geo = ref.current?.toGeoJSON()
+    console.log(geo)
     if (geo?.type === 'FeatureCollection') {
-      setGeojson(geo);
+      setGeojson(geo)
     }
-  };
+  }
 
   return (
     <FeatureGroup ref={ref}>
@@ -57,5 +57,5 @@ export default function EditControlFC({ geojson, setGeojson }: Props) {
         }}
       />
     </FeatureGroup>
-  );
+  )
 }

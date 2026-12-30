@@ -2,22 +2,18 @@
   "name": "react-leaflet-draw",
   "version": "0.21.0",
   "description": "React component for leaflet-draw",
-  "main": "dist/react-leaflet-draw.js",
-  "module": "dist/esm/index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "build:dist": "npm run build:umd && npm run build:umd:min && npm run build:esm",
-    "build:umd": "webpack ./src/index.js --output-filename react-leaflet-draw.js",
-    "build:umd:min": "webpack ./src/index.js --output-filename react-leaflet-draw.min.js",
-    "build:esm": "babel src --out-dir dist/esm",
-    "build": " npm run build:dist",
-    "prepublish": "npm run build",
-    "version": "npm run build",
-    "postversion": "git push && git push --tags",
-    "example:class": "webpack-dev-server --config ./examples/class/webpack.config.js",
-    "example:hooks": "cd ./examples/hooks && vite",
-    "lint": "npx oxlint ./src"
+  "keywords": [
+    "draw",
+    "editor",
+    "leaflet",
+    "react"
+  ],
+  "homepage": "https://github.com/alex3165/react-leaflet-draw#readme",
+  "bugs": {
+    "url": "https://github.com/alex3165/react-leaflet-draw/issues"
   },
+  "license": "ISC",
+  "author": "Alexandre Rieux",
   "repository": {
     "type": "git",
     "url": "git+ssh://git@github.com/alex3165/react-leaflet-draw.git"
@@ -26,25 +22,32 @@
     "dist",
     "src"
   ],
-  "keywords": [
-    "react",
-    "leaflet",
-    "draw",
-    "editor"
-  ],
-  "author": "Alexandre Rieux",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/alex3165/react-leaflet-draw/issues"
-  },
-  "homepage": "https://github.com/alex3165/react-leaflet-draw#readme",
+  "main": "dist/react-leaflet-draw.js",
+  "module": "dist/esm/index.js",
   "types": "src/index.d.ts",
-  "peerDependencies": {
-    "leaflet": "^1.8.0",
-    "leaflet-draw": "^1.0.4",
-    "prop-types": "^15.5.2",
-    "react": "^19.1.0",
-    "react-leaflet": "^5.0.0"
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build:dist": "npm run build:umd && npm run build:umd:min && npm run build:esm",
+    "build:umd": "webpack ./src/index.ts --output-filename react-leaflet-draw.js",
+    "build:umd:min": "webpack ./src/index.ts --output-filename react-leaflet-draw.min.js",
+    "build:esm": "babel src --out-dir dist/esm",
+    "build": " npm run build:dist",
+    "prepublish": "npm run build",
+    "version": "npm run build",
+    "postversion": "git push && git push --tags",
+    "example:class": "webpack-dev-server --config ./examples/class/webpack.config.js",
+    "example:hooks": "cd ./examples/hooks && vite",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "lint": "npx oxlint ./src",
+    "lint:fix": "npx oxlint src --fix",
+    "type-check": "node_modules/.bin/tsc --noEmit"
+  },
+  "dependencies": {
+    "fast-deep-equal": "^3.1.3",
+    "globals": "^17.15.0",
+    "lodash-es": "^4.17.15",
+    "terser-webpack-plugin": "^5.6.1"
   },
   "devDependencies": {
     "@babel/cli": "^8.1.8",
@@ -60,18 +63,23 @@
     "leaflet-draw": "^1.0.4",
     "lodash-webpack-plugin": "^0.11.5",
     "lodash.isequal": "^4.4.0",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "oxlint-tsgolint": "^7.0.2009",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-leaflet": "^5.0.0",
+    "typescript": "^7.1.2",
     "vite": "^8.4.4",
     "webpack": "^5.99.9",
     "webpack-cli": "^7.3.3",
     "webpack-dev-server": "^6.4.0"
   },
-  "dependencies": {
-    "fast-deep-equal": "^3.1.3",
-    "globals": "^17.15.0",
-    "lodash-es": "^4.17.15",
-    "terser-webpack-plugin": "^5.6.1"
+  "peerDependencies": {
+    "leaflet": "^1.8.0",
+    "leaflet-draw": "^1.0.4",
+    "prop-types": "^15.5.2",
+    "react": "^19.1.0",
+    "react-leaflet": "^5.0.0"
   }
 }

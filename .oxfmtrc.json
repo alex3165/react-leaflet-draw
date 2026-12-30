@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "semi": false,
+  "singleQuote": true,
+  "tabWidth": 2,
+  "trailingComma": "es5",
+  "printWidth": 100,
+  "arrowParens": "always",
+  "sortPackageJson": true,
+  "sortTailwindcss": true,
+  "sortImports": {
+    "newlinesBetween": false,
+    "customGroups": [{ "groupName": "vitest", "elementNamePattern": ["vitest"] }],
+    "groups": ["builtin", "vitest", "external", "internal", ["parent", "sibling"], "index"],
+    "alphabetize": {
+      "order": "asc",
+      "caseInsensitive": true
+    }
+  },
+  "ignorePatterns": ["vite.config.ts", "vitest.config.ts"]
+}

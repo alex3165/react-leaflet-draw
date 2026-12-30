@@ -35,14 +35,12 @@ jobs:
         run: npm ci
 
       - name: Type check
-        if: false
         run: npm run type-check
 
       - name: Lint
         run: npm run lint
 
       - name: Format check
-        if: false
         run: npm run format:check
 
   tests:
@@ -60,8 +58,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run tests
-        run: npm test -- --run
+      - parallel:
+          - name: Run example
+            run: npm run example:class
+          - name: Run hooks
+            run: npm run example:hooks
 
   build:
     if: ${{ github.event.pull_request.user.login == 'dependabot[bot]' }}

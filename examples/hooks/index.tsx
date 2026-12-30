@@ -1,10 +1,8 @@
-import * as React from 'react';
-import { createRoot } from 'react-dom/client';
-
-import { MapContainer, TileLayer, GeoJSON } from 'react-leaflet';
-import type { FeatureCollection } from 'geojson';
-
-import EditControlFC from './EditControl';
+import type { FeatureCollection } from 'geojson'
+import * as React from 'react'
+import { createRoot } from 'react-dom/client'
+import { MapContainer, TileLayer, GeoJSON } from 'react-leaflet'
+import EditControlFC from './EditControl'
 
 function App() {
   const [geojson, setGeojson] = React.useState<FeatureCollection>({
@@ -66,7 +64,7 @@ function App() {
         },
       },
     ],
-  });
+  })
 
   return (
     <div style={{ display: 'flex', height: '100vh' }}>
@@ -74,11 +72,7 @@ function App() {
         <p>{JSON.stringify(geojson, null, 2)}</p>
       </div>
       <div style={{ width: '67%' }}>
-        <MapContainer
-          center={[40.776787, -73.968467]}
-          zoom={14}
-          zoomControl={false}
-        >
+        <MapContainer center={[40.776787, -73.968467]} zoom={14} zoomControl={false}>
           <TileLayer
             attribution='&copy; <a href="http://osm.org/copyright">OpenStreetMap</a> contributors'
             url="http://{s}.tile.osm.org/{z}/{x}/{y}.png"
@@ -87,7 +81,7 @@ function App() {
         </MapContainer>
       </div>
     </div>
-  );
+  )
 }
 
-createRoot(document.getElementById('root')!).render(<App />);
+createRoot(document.getElementById('root')!).render(<App />)

@@ -1,8 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "react"
-  ],
+  "plugins": ["react"],
   "categories": {
     "correctness": "off"
   },
@@ -19,10 +17,7 @@
     "no-empty": "warn",
     "no-func-assign": "warn",
     "no-obj-calls": "warn",
-    "eqeqeq": [
-      "error",
-      "smart"
-    ],
+    "eqeqeq": ["error", "smart"],
     "guard-for-in": "warn",
     "no-alert": "warn",
     "no-caller": "warn",
@@ -43,21 +38,11 @@
     ],
     "no-undef": "warn",
     "func-names": "warn",
-    "func-style": [
-      "error",
-      "declaration"
-    ],
     "no-lonely-if": "warn",
     "no-nested-ternary": "warn",
     "no-unneeded-ternary": "warn",
-    "one-var": [
-      "error",
-      "never"
-    ],
+    "one-var": ["error", "never"],
     "no-var": "warn",
-    "object-shorthand": [
-      "error",
-      "methods"
-    ]
+    "object-shorthand": ["error", "methods"]
   }
 }

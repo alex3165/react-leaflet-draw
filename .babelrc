@@ -1,14 +1,9 @@
 {
   "plugins": [],
-  "presets": [
-    ["@babel/env", { "modules": false }],
-    "@babel/react"
-  ],
+  "presets": [["@babel/env", { "modules": false }], "@babel/react"],
   "env": {
     "cjs": {
-      "plugins": [
-        "@babel/transform-modules-commonjs"
-      ],
+      "plugins": ["@babel/transform-modules-commonjs"]
     }
   }
 }

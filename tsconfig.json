@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "rootDir": ".",
+    "paths": {
+      "*": ["./*"]
+    },
+    "lib": ["ESNext", "dom"],
+    "jsx": "react",
+    "strict": true,
+    "target": "ESNext",
+    "skipLibCheck": true
+  },
+  "exclude": ["**/node_modules", "**/dist"]
+}
